@@ -74,9 +74,9 @@ export function Navbar({ locale }: NavbarProps) {
 
         {/* Mobile right: language + hamburger */}
         <div className="lg:hidden flex items-center gap-2">
-          <LanguageSwitcher showLabel={false} />
+          <LanguageSwitcher />
           <button
-            className="text-charcoal hover:text-ink transition-colors p-1"
+            className="flex h-11 w-11 -me-2 items-center justify-center text-charcoal hover:text-ink transition-colors"
             onClick={() => setOpen(!open)}
             aria-label={open ? t("closeMenu") : t("openMenu")}
           >
@@ -88,12 +88,12 @@ export function Navbar({ locale }: NavbarProps) {
       {/* Mobile menu */}
       {open && (
         <div className="lg:hidden bg-surface-card/90 backdrop-blur-md border-t border-hairline px-6 py-5">
-          <ul className="flex flex-col gap-4">
+          <ul className="flex flex-col">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="font-body text-base text-body-text hover:text-ink transition-colors"
+                  className="flex min-h-11 items-center font-body text-base text-body-text hover:text-ink transition-colors"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
@@ -104,7 +104,7 @@ export function Navbar({ locale }: NavbarProps) {
           <div className="mt-5">
             <Link
               href={`/${locale}/#contact`}
-              className="inline-flex items-center justify-center h-9 px-4 rounded-ds-md bg-ink text-canvas font-sans text-sm font-medium w-full"
+              className="inline-flex items-center justify-center h-11 px-4 rounded-ds-md bg-ink text-canvas font-sans text-sm font-medium w-full"
               onClick={() => setOpen(false)}
             >
               {t("getStarted")}

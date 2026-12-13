@@ -46,14 +46,16 @@ export function HeroSection({ t, locale }: HeroSectionProps) {
         </AnimatedSection>
 
         {/* Headline */}
-        <AnimatedSection variant="fade-up" delay={0.1}>
+        {/* Headline + body are the LCP candidates (desktop / mobile): they move
+            in but are never hidden, so they paint before JS runs. */}
+        <AnimatedSection variant="rise" delay={0.1}>
           <h1 className="font-display text-[clamp(2.2rem,4.85vw,4.1rem)] leading-[1.07] tracking-tight text-ink max-w-3xl">
             {t("headline")}
           </h1>
         </AnimatedSection>
 
         {/* Body */}
-        <AnimatedSection variant="fade-up" delay={0.2}>
+        <AnimatedSection variant="rise" delay={0.2}>
           <p className="mt-6 font-body text-lg text-body-text max-w-xl leading-relaxed">
             {t("body")}
           </p>

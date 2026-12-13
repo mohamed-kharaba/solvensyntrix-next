@@ -91,7 +91,7 @@ function FlipCard({
             <div className="flex items-start justify-between">
               <span
                 className="font-mono text-xs"
-                style={{ color: "var(--ds-stone)" }}
+                style={{ color: "var(--ds-mute)" }}
               >
                 {num}
               </span>

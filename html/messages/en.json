@@ -1,13 +1,18 @@
 {
   "meta": {
     "siteName": "Solven Syntrix",
-    "title": "Solven Syntrix — Digital Infrastructure for Syria",
+    "title": "Solven Syntrix — Software, Digital Marketing & Syria Investment",
     "titleTemplate": "%s — Solven Syntrix",
-    "description": "A leading tech firm in software development, web design, digital marketing, and a business incubator connecting regional investors to the Syrian market.",
+    "description": "We build websites and apps, run SEO and digital marketing, and connect investors from Saudi Arabia, the UAE and Turkey with opportunities in the Syrian market.",
     "keywords": "Solven Syntrix, Syria technology, software development Syria, web development Syria, digital marketing Syria, business incubator Syria, Syrian market investment, digital infrastructure Syria, fintech Syria, startups Syria, IT company Syria, app development Middle East",
     "ogAlt": "Solven Syntrix — Digital Infrastructure for the Syrian Market",
-    "privacyTitle": "Privacy Policy — Solven Syntrix",
-    "termsTitle": "Terms of Use — Solven Syntrix"
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Use",
+    "privacyDescription": "How Solven Syntrix collects, uses and protects personal data, how long contact-form data is kept, how we use cookies, and how to exercise your rights.",
+    "termsDescription": "Terms governing use of the Solven Syntrix website: acceptable use, intellectual property, warranty disclaimer, limitation of liability and third-party links.",
+    "homeBreadcrumb": "Home",
+    "servicesCatalog": "Solven Syntrix services",
+    "notFoundTitle": "Page not found"
   },
   "nav": {
     "about": "About",
@@ -19,7 +24,8 @@
     "getStarted": "Get Started",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "switchLanguage": "العربية"
+    "switchLanguage": "العربية",
+    "switchLanguageAria": "View this page in Arabic"
   },
   "hero": {
     "headline": "Where Digital Engineering Meets Investment Opportunities",
@@ -31,7 +37,8 @@
   "partners": {
     "badge": "Our Partners",
     "headline": "Built on trust, powered by partnership.",
-    "label": "Our Strategic Partners"
+    "label": "Our Strategic Partners",
+    "techLabel": "Technologies we work with"
   },
   "about": {
     "badge": "Who We Are",
@@ -68,7 +75,9 @@
       "Joint regional investment (Syria, KSA, UAE, Turkey)"
     ],
     "closing": "This phase represents a strategic opportunity for investors to build a robust and profitable digital business ecosystem.",
-    "emphasis": "We operate within this foundational phase"
+    "emphasis": "We operate within this foundational phase",
+    "chartLabel": "Market volume · 2024",
+    "chartAlt": "Chart of market volume growth from 2019 to 2024, reaching $4,554M"
   },
   "whatWeBuild": {
     "badge": "What We Build",
@@ -235,6 +244,14 @@
   },
   "loading": {
     "label": "Loading…"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "This page doesn't exist",
+    "body": "The link may have changed or the page was removed. Head back to the home page or contact us directly.",
+    "home": "Back to home",
+    "services": "What we build",
+    "contact": "Contact us"
   },
   "privacy": {
     "title": "Privacy Policy",

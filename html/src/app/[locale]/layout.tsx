@@ -140,7 +140,7 @@ export async function generateMetadata({
         { url: "/favicon-dark.svg", media: "(prefers-color-scheme: light)", type: "image/svg+xml" },
         { url: "/favicon-light.svg", media: "(prefers-color-scheme: dark)", type: "image/svg+xml" },
       ],
-      apple: "/icon-dark.svg",
+      apple: [{ url: siteConfig.appleTouchIcon, sizes: "180x180", type: "image/png" }],
       other: [
         { rel: "icon", url: "/icon-dark.svg", sizes: "100x100", type: "image/svg+xml" },
       ],
@@ -178,7 +178,11 @@ export default async function LocaleLayout({
               "document.documentElement.classList.add('js')",
           }}
         />
-        <StructuredData locale={locale} description={tMeta("description")} />
+        <StructuredData
+          locale={locale}
+          description={tMeta("description")}
+          localizedName={tMeta("siteName")}
+        />
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider

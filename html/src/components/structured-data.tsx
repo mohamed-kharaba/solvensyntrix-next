@@ -1,50 +1,182 @@
-import { siteConfig, absoluteUrl } from "@/lib/site";
+import { siteConfig, absoluteUrl, socialUrl } from "@/lib/site";
+
+const ORG_ID = `${siteConfig.url}/#organization`;
+/** One WebSite node per language: /ar and /en are different URLs. */
+const websiteId = (locale: string) => absoluteUrl(`/${locale}#website`);
+
+type JsonLdNode = Record<string, unknown>;
+
+/** Renders a schema.org graph as a server-side <script type="application/ld+json">. */
+export function JsonLd({ graph }: { graph: JsonLdNode[] }) {
+  const jsonLd = { "@context": "https://schema.org", "@graph": graph };
+  return (
+    <script
+      type="application/ld+json"
+      // No user input is interpolated; "<" is escaped so the payload can never
+      // close the script tag.
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}
 
 interface StructuredDataProps {
   locale: string;
   description: string;
+  /** Localized brand name (e.g. "سولفن سينتريكس" on Arabic pages). */
+  localizedName: string;
 }
 
 /**
- * JSON-LD structured data (Organization + WebSite). Helps search engines build
- * a rich knowledge panel and sitelinks search box, and reinforces the brand
- * entity. Rendered server-side as a <script type="application/ld+json">.
+ * Site-wide JSON-LD (Organization + WebSite), rendered in the locale layout.
+ * Helps search engines build the brand entity and connect both language
+ * versions to one organization.
  */
-export function StructuredData({ locale, description }: StructuredDataProps) {
-  const graph = [
+export function StructuredData({ locale, description, localizedName }: StructuredDataProps) {
+  // Only real, confirmed profile URLs. Placeholders like
+  // "https://linkedin.com/company/#" are dropped by socialUrl().
+  const sameAs = [
+    socialUrl(process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN),
+    socialUrl(process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM),
+    socialUrl(process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK),
+  ].filter((u): u is string => Boolean(u));
+
+  const graph: JsonLdNode[] = [
     {
       "@type": "Organization",
-      "@id": `${siteConfig.url}/#organization`,
+      "@id": ORG_ID,
       name: siteConfig.name,
+      // The Arabic brand name shown on the site.
+      alternateName: ["سولفن سينتريكس"],
       url: siteConfig.url,
-      logo: absoluteUrl("/icon-dark.svg"),
+      logo: {
+        "@type": "ImageObject",
+        "@id": `${siteConfig.url}/#logo`,
+        url: absoluteUrl(siteConfig.logo),
+        contentUrl: absoluteUrl(siteConfig.logo),
+        width: 512,
+        height: 512,
+        caption: siteConfig.name,
+      },
       image: absoluteUrl(siteConfig.ogImage),
       description,
       email: "info@solvensyntrix.com",
-      sameAs: [
-        process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN,
-        process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM,
-        process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK,
-      ].filter((u): u is string => Boolean(u) && u !== "#"),
+      knowsLanguage: ["ar", "en"],
+      ...(sameAs.length > 0 ? { sameAs } : {}),
     },
     {
       "@type": "WebSite",
-      "@id": `${siteConfig.url}/#website`,
+      "@id": websiteId(locale),
       url: absoluteUrl(`/${locale}`),
-      name: siteConfig.name,
+      name: localizedName,
+      alternateName: siteConfig.name === localizedName ? undefined : siteConfig.name,
       description,
       inLanguage: locale,
-      publisher: { "@id": `${siteConfig.url}/#organization` },
+      publisher: { "@id": ORG_ID },
     },
   ];
 
-  const jsonLd = { "@context": "https://schema.org", "@graph": graph };
+  return <JsonLd graph={graph} />;
+}
 
-  return (
-    <script
-      type="application/ld+json"
-      // JSON.stringify output is safe to inline; no user input is interpolated.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-    />
-  );
+interface ServiceCard {
+  number: string;
+  title: string;
+  points: string[];
+}
+
+/**
+ * Service + OfferCatalog for the home page, built from the same "What we build"
+ * cards the visitor sees, so the markup always matches the visible copy.
+ */
+export function ServicesStructuredData({
+  locale,
+  pageName,
+  catalogName,
+  cards,
+}: {
+  locale: string;
+  /** The home page title. */
+  pageName: string;
+  catalogName: string;
+  cards: ServiceCard[];
+}) {
+  const pageUrl = absoluteUrl(`/${locale}`);
+  const separator = locale === "ar" ? "، " : ", ";
+  const services: JsonLdNode[] = cards.map((card) => ({
+    "@type": "Service",
+    "@id": `${pageUrl}#service-${card.number}`,
+    name: card.title,
+    description: card.points.join(separator),
+    serviceType: card.title,
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: locale === "ar" ? "سوريا" : "Syria" },
+    inLanguage: locale,
+  }));
+
+  const catalogId = `${pageUrl}#services`;
+  const graph: JsonLdNode[] = [
+    ...services,
+    {
+      "@type": "OfferCatalog",
+      "@id": catalogId,
+      name: catalogName,
+      inLanguage: locale,
+      itemListElement: services.map((s) => ({ "@id": s["@id"] })),
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: pageName,
+      inLanguage: locale,
+      isPartOf: { "@id": websiteId(locale) },
+      about: { "@id": ORG_ID },
+      mainEntity: { "@id": catalogId },
+    },
+  ];
+
+  return <JsonLd graph={graph} />;
+}
+
+/** WebPage + BreadcrumbList for a secondary page such as the legal pages. */
+export function PageStructuredData({
+  locale,
+  path,
+  name,
+  homeName,
+  dateModified,
+}: {
+  locale: string;
+  /** Path below the locale root, e.g. "/privacy-policy". */
+  path: string;
+  name: string;
+  homeName: string;
+  dateModified?: string;
+}) {
+  const url = absoluteUrl(`/${locale}${path}`);
+  const graph: JsonLdNode[] = [
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name,
+      inLanguage: locale,
+      isPartOf: { "@id": websiteId(locale) },
+      publisher: { "@id": ORG_ID },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      ...(dateModified ? { dateModified } : {}),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: homeName, item: absoluteUrl(`/${locale}`) },
+        { "@type": "ListItem", position: 2, name },
+      ],
+    },
+  ];
+
+  return <JsonLd graph={graph} />;
 }

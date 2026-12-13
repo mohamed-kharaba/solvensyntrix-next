@@ -33,15 +33,15 @@ const PARTNERS = [
   },
 ];
 
-const TECH_PARTNERS: {
+// Platforms we build on. Shown under their own "technologies" label and not
+// linked: they are tools we work with, not stated partnerships.
+const TECH_PLATFORMS: {
   name: string;
-  href: string;
   spotlightColor: string;
   wordmark: React.ReactNode;
 }[] = [
   {
     name: "Amazon",
-    href: "https://amazon.com/",
     spotlightColor: "rgba(255, 153, 0, 0.35)",
     wordmark: (
       <span className="flex items-center gap-2.5 h-9">
@@ -64,7 +64,6 @@ const TECH_PARTNERS: {
   },
   {
     name: "Google",
-    href: "https://google.com/",
     spotlightColor: "rgba(66, 133, 244, 0.35)",
     wordmark: (
       <span className="flex items-center gap-2.5 h-9">
@@ -119,7 +118,6 @@ const TECH_PARTNERS: {
   },
   {
     name: "Microsoft",
-    href: "https://microsoft.com/",
     spotlightColor: "rgba(0, 114, 198, 0.35)",
     wordmark: (
       <span className="flex items-center gap-2.5 h-9">
@@ -141,7 +139,6 @@ const TECH_PARTNERS: {
   },
   {
     name: "Apple",
-    href: "https://apple.com/",
     spotlightColor: "rgba(150, 150, 150, 0.35)",
     wordmark: (
       <span className="flex items-center gap-2.5 h-9">
@@ -167,11 +164,15 @@ const TECH_PARTNERS: {
 
 function LogoCard({
   href,
+  label,
   spotlightColor,
   children,
   colorContent,
 }: {
-  href: string;
+  /** Partner website. Omit for an unlinked card. */
+  href?: string;
+  /** Accessible name of the card. */
+  label: string;
   spotlightColor: string;
   children: React.ReactNode;
   colorContent: React.ReactNode;
@@ -182,15 +183,14 @@ function LogoCard({
   const glowSoft = spotlightColor.replace(/[\d.]+\)$/, "0.18)");
   const glowFaint = spotlightColor.replace(/[\d.]+\)$/, "0.08)");
 
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group relative flex items-center justify-center bg-canvas px-8 py-10 overflow-hidden"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
+  const className =
+    "group relative flex items-center justify-center bg-canvas px-8 py-10 overflow-hidden";
+  const hoverProps = {
+    onMouseEnter: () => setHovered(true),
+    onMouseLeave: () => setHovered(false),
+  };
+  const content = (
+    <>
       {/* wide base bloom — very large, very soft */}
       <span
         className="pointer-events-none absolute inset-0 transition-opacity duration-700 ease-in-out"
@@ -208,33 +208,52 @@ function LogoCard({
         }}
       />
 
-      {/* stacked: greyscale fades out, color fades in — both always in flow so no layout shift */}
-      <span className="relative z-10">
+      {/* stacked: greyscale fades out, color fades in — both always in flow so
+          no layout shift. The card's aria-label names it once; both visual
+          layers are hidden from assistive tech. */}
+      <span className="relative z-10" aria-hidden>
         <span
           className="transition-opacity duration-300"
           style={{ opacity: hovered ? 0 : 1 }}
-          aria-hidden={hovered}
         >
           {children}
         </span>
         <span
           className="absolute inset-0 flex items-center justify-center transition-opacity duration-300"
           style={{ opacity: hovered ? 1 : 0 }}
-          aria-hidden={!hovered}
         >
           {colorContent}
         </span>
       </span>
+    </>
+  );
+
+  return href ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className={className}
+      {...hoverProps}
+    >
+      {content}
     </a>
+  ) : (
+    <div role="img" aria-label={label} className={className} {...hoverProps}>
+      {content}
+    </div>
   );
 }
 
 export function PartnersSection({
   badge,
   headline,
+  techLabel,
 }: {
   badge?: string;
   headline?: string;
+  techLabel?: string;
 }) {
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -260,31 +279,18 @@ export function PartnersSection({
         </AnimatedSection>
 
         <AnimatedSection variant="fade-up" delay={0.15}>
+          {/* Partner companies */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-hairline border border-hairline rounded-ds-lg overflow-hidden">
-            {/* Row 1: tech giant wordmarks */}
-            {TECH_PARTNERS.map((partner) => (
-              <LogoCard
-                key={partner.name}
-                href={partner.href}
-                spotlightColor={partner.spotlightColor}
-                colorContent={partner.wordmark}
-              >
-                <span className="opacity-40 text-current">
-                  {partner.wordmark}
-                </span>
-              </LogoCard>
-            ))}
-
-            {/* Row 2: partner logos (PNG/WebP) */}
             {PARTNERS.map((partner) => (
               <LogoCard
                 key={partner.name}
                 href={partner.href}
+                label={partner.name}
                 spotlightColor={partner.spotlightColor}
                 colorContent={
                   <Image
                     src={partner.logo}
-                    alt={partner.name}
+                    alt=""
                     width={140}
                     height={24}
                     className="h-6 w-auto object-contain"
@@ -294,12 +300,31 @@ export function PartnersSection({
               >
                 <Image
                   src={partner.logo}
-                  alt={partner.name}
+                  alt=""
                   width={140}
                   height={24}
                   className="h-6 w-auto object-contain opacity-40"
                   style={{ filter: baseFilter }}
                 />
+              </LogoCard>
+            ))}
+          </div>
+
+          {/* Platforms we work with (not partners, not linked) */}
+          <p className="mt-12 mb-6 text-center font-sans text-xs uppercase tracking-widest text-charcoal">
+            {techLabel ?? "Technologies we work with"}
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-hairline border border-hairline rounded-ds-lg overflow-hidden">
+            {TECH_PLATFORMS.map((platform) => (
+              <LogoCard
+                key={platform.name}
+                label={platform.name}
+                spotlightColor={platform.spotlightColor}
+                colorContent={platform.wordmark}
+              >
+                <span className="opacity-40 text-current">
+                  {platform.wordmark}
+                </span>
               </LogoCard>
             ))}
           </div>

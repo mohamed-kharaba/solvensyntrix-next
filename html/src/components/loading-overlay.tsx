@@ -1,6 +1,6 @@
 "use client";
 
-import Loading from "@/app/[locale]/loading";
+import Loading from "@/app/[locale]/(site)/loading";
 import { useUIStore } from "@/store/ui-store";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";

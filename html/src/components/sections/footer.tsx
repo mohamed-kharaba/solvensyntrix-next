@@ -4,6 +4,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 import type { TranslationValues } from "next-intl";
 import { AnimatedSection } from "@/components/animated-section";
+import { socialUrl } from "@/lib/site";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type TFn = (key: any, values?: TranslationValues) => string;
@@ -49,12 +50,14 @@ function FacebookIcon({ size = 16 }: { size?: number }) {
   );
 }
 
+// Only real profile URLs are rendered: an unset or placeholder value (e.g.
+// "https://wa.me/#") hides the icon instead of linking to a dead page.
 const SOCIAL_LINKS = [
-  { icon: FacebookIcon, href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK ?? "#", label: "Facebook" },
-  { icon: InstagramIcon, href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM ?? "#", label: "Instagram" },
-  { icon: WhatsAppIcon, href: process.env.NEXT_PUBLIC_SOCIAL_WHATSAPP ?? "#", label: "WhatsApp" },
-  { icon: LinkedInIcon, href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN ?? "#", label: "LinkedIn" },
-];
+  { icon: FacebookIcon, href: socialUrl(process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK), label: "Facebook" },
+  { icon: InstagramIcon, href: socialUrl(process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM), label: "Instagram" },
+  { icon: WhatsAppIcon, href: socialUrl(process.env.NEXT_PUBLIC_SOCIAL_WHATSAPP), label: "WhatsApp" },
+  { icon: LinkedInIcon, href: socialUrl(process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN), label: "LinkedIn" },
+].filter((link): link is typeof link & { href: string } => Boolean(link.href));
 
 export function Footer({ t, locale }: FooterProps) {
   const year = 2026;
@@ -89,12 +92,12 @@ export function Footer({ t, locale }: FooterProps) {
             <p className="font-sans text-xs font-medium text-ink opacity-50 uppercase tracking-widest mb-4">
               {t("links.company")}
             </p>
-            <ul className="space-y-3">
+            <ul className="space-y-0 lg:space-y-3">
               {companyLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="font-body text-sm text-body-text hover:text-ink transition-colors"
+                    className="inline-flex min-h-11 items-center font-body text-sm text-body-text hover:text-ink transition-colors lg:min-h-0"
                   >
                     {l.label}
                   </Link>
@@ -108,12 +111,12 @@ export function Footer({ t, locale }: FooterProps) {
             <p className="font-sans text-xs font-medium text-ink opacity-50 uppercase tracking-widest mb-4">
               {t("links.legal")}
             </p>
-            <ul className="space-y-3">
+            <ul className="space-y-0 lg:space-y-3">
               {legalLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="font-body text-sm text-body-text hover:text-ink transition-colors"
+                    className="inline-flex min-h-11 items-center font-body text-sm text-body-text hover:text-ink transition-colors lg:min-h-0"
                   >
                     {l.label}
                   </Link>
@@ -129,24 +132,28 @@ export function Footer({ t, locale }: FooterProps) {
             </p>
             <a
               href={`mailto:${t("email")}`}
-              className="inline-block font-body text-sm text-body-text hover:text-ink transition-colors"
+              className="inline-flex min-h-11 items-center font-body text-sm text-body-text hover:text-ink transition-colors lg:min-h-0"
             >
               {t("email")}
             </a>
-            <div className="mt-4 flex items-center gap-2">
-              {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-elevated border border-hairline-strong text-charcoal hover:text-ink hover:bg-surface-card transition-all duration-200 hover:scale-110"
-                >
-                  <Icon size={13} />
-                </a>
-              ))}
-            </div>
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="mt-3 flex items-center gap-1">
+                {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="group flex h-11 w-11 items-center justify-center rounded-full"
+                  >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-elevated border border-hairline-strong text-charcoal group-hover:text-ink group-hover:bg-surface-card transition-all duration-200 group-hover:scale-110">
+                      <Icon size={13} />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
         </AnimatedSection>

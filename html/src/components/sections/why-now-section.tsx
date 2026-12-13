@@ -45,7 +45,7 @@ export function WhyNowSection({ t }: WhyNowSectionProps) {
         </AnimatedSection>
 
         <AnimatedSection variant="fade-up" delay={0.2}>
-          <GrowthChart />
+          <GrowthChart label={t("chartLabel")} alt={t("chartAlt")} />
         </AnimatedSection>
 
         <AnimatedSection variant="fade-up" delay={0.3} className="text-center">

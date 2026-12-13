@@ -11,6 +11,7 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { PartnersSection } from "@/components/sections/partners-section";
 import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
+import { ServicesStructuredData } from "@/components/structured-data";
 import { getTranslations } from "next-intl/server";
 
 interface PageProps {
@@ -30,6 +31,7 @@ export default async function LandingPage({ params }: PageProps) {
     tVision,
     tCta,
     tFooter,
+    tMeta,
   ] = await Promise.all([
     getTranslations({ locale, namespace: "hero" }),
     getTranslations({ locale, namespace: "partners" }),
@@ -40,14 +42,31 @@ export default async function LandingPage({ params }: PageProps) {
     getTranslations({ locale, namespace: "vision" }),
     getTranslations({ locale, namespace: "cta" }),
     getTranslations({ locale, namespace: "footer" }),
+    getTranslations({ locale, namespace: "meta" }),
   ]);
+
+  const serviceCards = tWhatWeBuild.raw("cards") as {
+    number: string;
+    title: string;
+    points: string[];
+  }[];
 
   return (
     <>
+      <ServicesStructuredData
+        locale={locale}
+        pageName={tMeta("title")}
+        catalogName={tMeta("servicesCatalog")}
+        cards={serviceCards}
+      />
       <Navbar locale={locale} />
       <main className="overflow-hidden">
         <HeroSection t={tHero} locale={locale} />
-        <PartnersSection badge={tPartners("badge")} headline={tPartners("headline")} />
+        <PartnersSection
+          badge={tPartners("badge")}
+          headline={tPartners("headline")}
+          techLabel={tPartners("techLabel")}
+        />
         <AboutSection />
         <WhyNowSection t={tWhyNow} />
         <WhatWeBuildSection t={tWhatWeBuild} />

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
-import { absoluteUrl, languageAlternates } from "@/lib/site";
+import { CONTENT_UPDATED } from "@/lib/site";
+import { secondaryPageMetadata } from "@/lib/page-metadata";
+import { PageStructuredData } from "@/components/structured-data";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -10,15 +12,12 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "meta" });
-  const path = (l: string) => `/${l}/terms`;
-  return {
-    title: t("termsTitle"),
-    alternates: {
-      canonical: absoluteUrl(path(locale)),
-      languages: languageAlternates(path),
-    },
-  };
+  return secondaryPageMetadata({
+    locale,
+    path: "/terms",
+    titleKey: "termsTitle",
+    descriptionKey: "termsDescription",
+  });
 }
 
 interface Section {
@@ -28,12 +27,22 @@ interface Section {
 
 export default async function TermsPage({ params }: PageProps) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "terms" });
+  const [t, tMeta] = await Promise.all([
+    getTranslations({ locale, namespace: "terms" }),
+    getTranslations({ locale, namespace: "meta" }),
+  ]);
   const sections = t.raw("sections") as Section[];
-  const date = "2026-06-11";
+  const date = CONTENT_UPDATED.legal;
 
   return (
     <main className="min-h-screen bg-canvas px-6 py-24 lg:px-8">
+      <PageStructuredData
+        locale={locale}
+        path="/terms"
+        name={tMeta("termsTitle")}
+        homeName={tMeta("homeBreadcrumb")}
+        dateModified={date}
+      />
       <div className="mx-auto max-w-2xl">
         <Link
           href={`/${locale}`}
