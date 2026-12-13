@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Solven Syntrix — Digital Infrastructure for the Syrian Market",
     short_name: siteConfig.name,
     description:
-      "A leading tech firm in software development, web design, digital marketing, and a business incubator connecting regional investors to the Syrian market.",
+      "We build websites and apps, run SEO and digital marketing, and connect investors from Saudi Arabia, the UAE and Turkey with opportunities in the Syrian market.",
     start_url: "/",
     display: "standalone",
     background_color: "#000000",
@@ -22,6 +22,11 @@ export default function manifest(): MetadataRoute.Manifest {
         src: "/favicon-dark.svg",
         sizes: "any",
         type: "image/svg+xml",
+      },
+      {
+        src: siteConfig.appleTouchIcon,
+        sizes: "180x180",
+        type: "image/png",
       },
     ],
   };

@@ -3,7 +3,9 @@
 import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
 
-type AnimVariant = "fade-up" | "fade-down" | "fade-left" | "fade-right" | "scale-up" | "fade";
+// "rise" moves content without hiding it (transform only, no opacity), for
+// above-the-fold text that must paint immediately (the LCP element).
+type AnimVariant = "fade-up" | "fade-down" | "fade-left" | "fade-right" | "scale-up" | "fade" | "rise";
 
 interface AnimatedSectionProps {
   children: React.ReactNode;

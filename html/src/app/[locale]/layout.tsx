@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, DM_Sans, Inter, Geist_Mono, Tajawal } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, getTranslations } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "next-themes";
 import { routing } from "@/i18n/routing";
-import { ReactQueryProvider } from "@/components/react-query-provider";
 import { CookieBanner } from "@/components/cookie-banner";
 import { LoadingOverlay } from "@/components/loading-overlay";
 import { SmoothScroll } from "@/components/smooth-scroll";
@@ -64,6 +63,11 @@ const tajawal = Tajawal({
 interface LocaleLayoutProps {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
+}
+
+// Pre-render both locales at build time instead of on every request.
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
 }
 
 export const viewport: Viewport = {
@@ -140,7 +144,7 @@ export async function generateMetadata({
         { url: "/favicon-dark.svg", media: "(prefers-color-scheme: light)", type: "image/svg+xml" },
         { url: "/favicon-light.svg", media: "(prefers-color-scheme: dark)", type: "image/svg+xml" },
       ],
-      apple: "/icon-dark.svg",
+      apple: [{ url: siteConfig.appleTouchIcon, sizes: "180x180", type: "image/png" }],
       other: [
         { rel: "icon", url: "/icon-dark.svg", sizes: "100x100", type: "image/svg+xml" },
       ],
@@ -157,6 +161,10 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+
+  // Lets next-intl read the locale without request headers, so the page can
+  // be rendered statically.
+  setRequestLocale(locale);
 
   const messages = await getMessages();
   const tMeta = await getTranslations({ locale, namespace: "meta" });
@@ -178,7 +186,11 @@ export default async function LocaleLayout({
               "document.documentElement.classList.add('js')",
           }}
         />
-        <StructuredData locale={locale} description={tMeta("description")} />
+        <StructuredData
+          locale={locale}
+          description={tMeta("description")}
+          localizedName={tMeta("siteName")}
+        />
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider
@@ -189,13 +201,11 @@ export default async function LocaleLayout({
           scriptProps={{ suppressHydrationWarning: true }}
         >
           <NextIntlClientProvider messages={messages}>
-            <ReactQueryProvider>
-              <LoadingOverlay />
-              <SmoothScroll />
-              {children}
-              {/* <FloatingSidebar /> */}
-              <CookieBanner />
-            </ReactQueryProvider>
+            <LoadingOverlay />
+            <SmoothScroll />
+            {children}
+            {/* <FloatingSidebar /> */}
+            <CookieBanner />
           </NextIntlClientProvider>
         </ThemeProvider>
         {/* Reveal above-the-fold entrance elements as soon as the HTML is

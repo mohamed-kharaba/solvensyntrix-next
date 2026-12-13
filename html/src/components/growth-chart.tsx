@@ -43,7 +43,14 @@ function smoothPath(pts: [number, number][]): string {
   return d;
 }
 
-export function GrowthChart() {
+interface GrowthChartProps {
+  /** Localized caption under the figure, e.g. "حجم السوق · 2024". */
+  label: string;
+  /** Text alternative for the (decorative, aria-hidden) chart drawing. */
+  alt: string;
+}
+
+export function GrowthChart({ label, alt }: GrowthChartProps) {
   const lineRef = useRef<SVGPathElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
@@ -64,7 +71,8 @@ export function GrowthChart() {
   const labelClr  = isLight ? "rgba(0,0,0,0.4)"   : "rgba(255,255,255,0.28)";
   const subLabel  = isLight ? "rgba(0,0,0,0.28)"  : "rgba(255,255,255,0.2)";
   const headClr   = isLight ? "#111"               : "#fff";
-  const subClr    = isLight ? "rgba(0,0,0,0.45)"  : "rgba(255,255,255,0.4)";
+  // ≥ 4.5:1 on the card background for the small caption text (WCAG AA).
+  const subClr    = isLight ? "rgba(0,0,0,0.7)"   : "rgba(255,255,255,0.7)";
   const dotBg     = isLight ? "#e8ecf2"            : "#0a0a0c";
 
   const innerW = W - PAD.left - PAD.right;
@@ -113,8 +121,11 @@ export function GrowthChart() {
   }, [started, length]);
 
   const drawn = length * progress;
+  // The figure is rendered in full on the server (no count-up from 0), so
+  // crawlers and no-JS visitors read the real value. Fixed "en-US" formatting
+  // keeps the server and client output identical.
   const lastVal = DATA[DATA.length - 1].value;
-  const displayVal = Math.round(progress * lastVal);
+  const displayVal = lastVal.toLocaleString("en-US");
   const last = points[points.length - 1];
 
   return (
@@ -124,15 +135,18 @@ export function GrowthChart() {
       style={{ background: bg, border: `1px solid ${borderClr}` }}
     >
       {/* Value callout — top left like the reference */}
-      <div className="px-6 pt-6 pb-0" style={{ opacity: progress > 0.7 ? 1 : 0, transition: "opacity 0.4s" }}>
+      <div className="px-6 pt-6 pb-0">
         <p className="font-display leading-none tracking-tight" style={{ fontSize: "clamp(1.8rem,3vw,2.6rem)", color: headClr }}>
-          <span className="text-base font-sans mr-0.5" style={{ color: subClr }}>$</span>
-          {displayVal.toLocaleString()}
-          <span className="text-base font-sans ml-1.5" style={{ color: subClr }}>M</span>
+          <bdi dir="ltr">
+            <span className="text-base font-sans mr-0.5" style={{ color: subClr }}>$</span>
+            {displayVal}
+            <span className="text-base font-sans ml-1.5" style={{ color: subClr }}>M</span>
+          </bdi>
         </p>
         <p className="mt-1 font-sans text-xs uppercase tracking-widest" style={{ color: subClr }}>
-          Market volume · 2024
+          {label}
         </p>
+        <p className="sr-only">{alt}</p>
       </div>
 
       <svg

@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { useMutation } from "@tanstack/react-query";
 import { Send, CheckCircle2, AlertCircle, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import dynamic from "next/dynamic";
 import { AnimatedSection } from "@/components/animated-section";
 import { Section } from "@/components/section";
+import { useInView } from "@/hooks/use-in-view";
+import { useContactStore } from "@/store/contact-store";
 
 // Heavy canvas visual, below the fold — load it lazily so it stays out of the
 // initial JS bundle and doesn't add to TBT on first load.
@@ -16,15 +17,22 @@ const NetworkGlobe = dynamic(
   { ssr: false },
 );
 
-interface ContactFormData {
+interface ContactFormFields {
   name: string;
   email: string;
-  type: string;
   message: string;
+}
+
+interface ContactPayload extends ContactFormFields {
+  type: string;
   locale: string;
 }
 
-async function submitContact(data: ContactFormData): Promise<void> {
+type SubmitStatus = "idle" | "pending" | "success" | "error";
+
+const EMPTY_FORM: ContactFormFields = { name: "", email: "", message: "" };
+
+async function submitContact(data: ContactPayload): Promise<void> {
   const res = await fetch("/api/contact", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -36,27 +44,41 @@ async function submitContact(data: ContactFormData): Promise<void> {
 export function ContactSection() {
   const t = useTranslations("contact");
   const locale = useLocale();
-  const types = t.raw("types") as string[];
+  // { key: label }, in display order. The key is stable across languages; the
+  // localized label is what gets sent, so the email reads naturally.
+  const types = t.raw("types") as Record<string, string>;
 
-  const [form, setForm] = useState<ContactFormData>({
-    name: "",
-    email: "",
-    type: "",
-    message: "",
-    locale,
+  const [form, setForm] = useState<ContactFormFields>(EMPTY_FORM);
+  const [status, setStatus] = useState<SubmitStatus>("idle");
+  const inquiryType = useContactStore((s) => s.inquiryType);
+  const setInquiryType = useContactStore((s) => s.setInquiryType);
+
+  // Mount the canvas globe only once the section is near the viewport, so its
+  // chunk and animation loop cost nothing for visitors who never scroll here.
+  const { ref: globeRef, inView: globeNear } = useInView<HTMLDivElement>({
+    rootMargin: "400px 0px",
   });
 
-  const mutation = useMutation({ mutationFn: submitContact });
-
   function handleChange(
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    mutation.mutate(form);
+    if (status === "pending") return;
+    setStatus("pending");
+    try {
+      await submitContact({
+        ...form,
+        type: types[inquiryType] ?? "",
+        locale,
+      });
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   }
 
   const inputCls =
@@ -84,7 +106,7 @@ export function ContactSection() {
             </div>
 
             {/* Form — no card wrapper, just the fields */}
-            {mutation.isSuccess ? (
+            {status === "success" ? (
               <div className="flex flex-col items-center gap-6 py-12 text-center">
                 {/* Glow ring + icon */}
                 <div className="relative flex items-center justify-center">
@@ -108,8 +130,9 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={() => {
-                    mutation.reset();
-                    setForm({ name: "", email: "", type: "", message: "", locale });
+                    setStatus("idle");
+                    setForm(EMPTY_FORM);
+                    setInquiryType("");
                   }}
                   className="inline-flex items-center gap-2 rounded-ds-md border border-hairline-strong bg-surface-card px-4 py-2 font-sans text-sm text-body-text transition-colors hover:border-accent-green/40 hover:text-ink"
                 >
@@ -140,17 +163,17 @@ export function ContactSection() {
                 />
                 <select
                   name="type"
-                  value={form.type}
-                  onChange={handleChange}
+                  value={inquiryType}
+                  onChange={(e) => setInquiryType(e.target.value)}
                   aria-label={t("typePlaceholder")}
                   className={cn(inputCls, "appearance-none")}
                 >
                   <option value="" disabled>
                     {t("typePlaceholder")}
                   </option>
-                  {types.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
+                  {Object.entries(types).map(([key, label]) => (
+                    <option key={key} value={key}>
+                      {label}
                     </option>
                   ))}
                 </select>
@@ -165,8 +188,8 @@ export function ContactSection() {
                   className={cn(inputCls, "h-auto resize-none py-2.5")}
                 />
 
-                {mutation.isError && (
-                  <p className="flex items-center gap-2 font-sans text-sm text-accent-red">
+                {status === "error" && (
+                  <p role="alert" className="flex items-center gap-2 font-sans text-sm text-accent-red">
                     <AlertCircle size={14} />
                     {t("error")}
                   </p>
@@ -174,10 +197,10 @@ export function ContactSection() {
 
                 <button
                   type="submit"
-                  disabled={mutation.isPending}
+                  disabled={status === "pending"}
                   className="w-full inline-flex items-center justify-center gap-2 h-9 px-4 rounded-ds-md bg-ink text-canvas font-sans text-sm font-medium transition-colors hover:bg-surface-light disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {mutation.isPending ? (
+                  {status === "pending" ? (
                     <>
                       <div className="h-3.5 w-3.5 rounded-full border-2 border-canvas/30 border-t-canvas animate-spin" />
                       {t("submitting")}
@@ -195,8 +218,8 @@ export function ContactSection() {
 
           {/* Right — globe, transparent, no card */}
           <AnimatedSection variant="fade-left" delay={0.15} className="min-h-96 lg:min-h-0">
-            <div className="w-full h-full min-h-96">
-              <NetworkGlobe />
+            <div ref={globeRef} className="w-full h-full min-h-96">
+              {globeNear && <NetworkGlobe />}
             </div>
           </AnimatedSection>
 

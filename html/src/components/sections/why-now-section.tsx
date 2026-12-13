@@ -45,7 +45,7 @@ export function WhyNowSection({ t }: WhyNowSectionProps) {
         </AnimatedSection>
 
         <AnimatedSection variant="fade-up" delay={0.2}>
-          <GrowthChart />
+          <GrowthChart label={t("chartLabel")} alt={t("chartAlt")} />
         </AnimatedSection>
 
         <AnimatedSection variant="fade-up" delay={0.3} className="text-center">
@@ -56,6 +56,11 @@ export function WhyNowSection({ t }: WhyNowSectionProps) {
             — {t("emphasis")}
           </p>
         </AnimatedSection>
+
+        {/* Plain text, outside the animated blocks, so it is always visible. */}
+        <p className="mt-10 mx-auto max-w-2xl text-center font-body text-xs text-body-text leading-relaxed">
+          {t("disclaimer")}
+        </p>
     </Section>
   );
 }

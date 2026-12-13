@@ -1,28 +1,32 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, CONTENT_UPDATED } from "@/lib/site";
 
-// Public routes, relative to a locale root (""=home).
-const ROUTES = ["", "/privacy-policy", "/terms"] as const;
+// Public routes, relative to a locale root (""=home), with the date their
+// content last changed. Use the real content date (not the build time) and
+// bump it whenever the page's copy changes. Google ignores changefreq and
+// priority, so they are not emitted.
+const ROUTES = [
+  { path: "", lastModified: CONTENT_UPDATED.home },
+  { path: "/privacy-policy", lastModified: CONTENT_UPDATED.legal },
+  { path: "/terms", lastModified: CONTENT_UPDATED.legal },
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
-  for (const route of ROUTES) {
+  for (const { path, lastModified } of ROUTES) {
     // Per-route hreflang map so every locale variant links to the others.
     const languages: Record<string, string> = {};
     for (const locale of routing.locales) {
-      languages[locale] = absoluteUrl(`/${locale}${route}`);
+      languages[locale] = absoluteUrl(`/${locale}${path}`);
     }
-    languages["x-default"] = absoluteUrl(
-      `/${routing.defaultLocale}${route}`,
-    );
+    languages["x-default"] = absoluteUrl(`/${routing.defaultLocale}${path}`);
 
     for (const locale of routing.locales) {
       entries.push({
-        url: absoluteUrl(`/${locale}${route}`),
-        changeFrequency: route === "" ? "weekly" : "monthly",
-        priority: route === "" ? 1 : 0.5,
+        url: absoluteUrl(`/${locale}${path}`),
+        lastModified,
         alternates: { languages },
       });
     }
