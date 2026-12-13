@@ -49,6 +49,11 @@ const publicAssetCache = {
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  experimental: {
+    // Remind about (and offer) upgrades only when a security advisory affects
+    // the installed Next.js version.
+    agentUpgrade: "security",
+  },
   // Don't advertise the framework in an X-Powered-By header.
   poweredByHeader: false,
   images: {
