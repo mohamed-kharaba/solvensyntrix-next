@@ -23,6 +23,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  experimental: {
+    // Remind about (and offer) upgrades only when a security advisory affects
+    // the installed Next.js version.
+    agentUpgrade: "security",
+  },
   turbopack: {
     root: __dirname,
   },
