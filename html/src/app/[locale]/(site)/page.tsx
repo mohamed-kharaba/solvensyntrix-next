@@ -8,11 +8,12 @@ import { VisionSection } from "@/components/sections/vision-section";
 import { GovernanceSection } from "@/components/sections/governance-section";
 import { CtaSection } from "@/components/sections/cta-section";
 import { ContactSection } from "@/components/sections/contact-section";
+import { FaqSection } from "@/components/sections/faq-section";
 import { PartnersSection } from "@/components/sections/partners-section";
 import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
 import { ServicesStructuredData } from "@/components/structured-data";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -20,6 +21,7 @@ interface PageProps {
 
 export default async function LandingPage({ params }: PageProps) {
   const { locale } = await params;
+  setRequestLocale(locale);
 
   const [
     tHero,
@@ -75,6 +77,7 @@ export default async function LandingPage({ params }: PageProps) {
         <VisionSection t={tVision} />
         <GovernanceSection />
         <CtaSection t={tCta} locale={locale} />
+        <FaqSection locale={locale} />
         <ContactSection />
         <Footer t={tFooter} locale={locale} />
       </main>

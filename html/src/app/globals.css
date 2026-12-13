@@ -318,6 +318,18 @@
   }
 }
 
+/* Tailwind's own font-sans / font-mono utilities sit in the utilities layer,
+   which beats the base-layer override above whatever its specificity. Repeat
+   it here, or Arabic text in those classes falls back to Inter (Latin-only)
+   and then to a system font. */
+@layer utilities {
+  [dir="rtl"] .font-sans,
+  [dir="rtl"] .font-mono {
+    font-family: var(--font-tajawal), "Tajawal", "Cairo", system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+}
+
 /* ─── Entrance animations ─────────────────────────────────────────────────── */
 @layer utilities {
   /* The hidden start state is applied ONLY when JS is active (html.js, set by

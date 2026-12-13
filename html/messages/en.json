@@ -29,7 +29,7 @@
   },
   "hero": {
     "headline": "Where Digital Engineering Meets Investment Opportunities",
-    "body": "A leading tech firm in web/app development and digital marketing, functioning as a business incubator connecting regional investors to promising opportunities in the Syrian market.",
+    "body": "We design and build websites and apps, run digital marketing and SEO, and operate a business incubator that connects investors from Saudi Arabia, the UAE and Turkey with opportunities in the Syrian market. Send us a message and we reply within 48 hours.",
     "tagline": "Develop. Market. Invest",
     "ctaPrimary": "Partner With Us",
     "ctaSecondary": "See What We Build"
@@ -43,16 +43,16 @@
   "about": {
     "badge": "Who We Are",
     "headline": "We combine technical excellence with investment power",
-    "body": "We are a full-service technology company for software development and digital marketing, while simultaneously operating as a strategic business incubator and accelerator connecting a network of investors from KSA, UAE, Turkey, and Syria",
+    "body": "Solven Syntrix is a technology company with three lines of work: software development (websites, online stores, iOS and Android apps, and custom systems), digital marketing (SEO, social media, advertising and lead generation), and a business incubator and accelerator that connects a network of investors from Saudi Arabia, the UAE, Turkey and Syria with ventures in the Syrian market.",
     "readMore": "Read more →",
     "cards": [
       {
         "title": "Software Design & Development",
-        "description": "We build cutting-edge websites and mobile applications that meet the highest global standards to serve businesses across the region"
+        "description": "We build websites, online stores, iOS and Android apps and custom systems for businesses across the region"
       },
       {
         "title": "Digital Marketing",
-        "description": "We deliver innovative digital marketing strategies to boost brand presence and increase sales"
+        "description": "We plan and run digital marketing across SEO, social media and paid ads to grow brand presence and sales"
       },
       {
         "title": "Business Incubators & Accelerators",
@@ -60,24 +60,25 @@
       },
       {
         "title": "Regional Investment Network",
-        "description": "We connect promising ventures in Syria with a wide network of investors in KSA, UAE, and Turkey to create sustainable growth opportunities"
+        "description": "We connect promising ventures in Syria with a network of investors in Saudi Arabia, the UAE and Turkey to create sustainable growth opportunities"
       }
     ]
   },
   "whyNow": {
     "badge": "Why Now",
-    "headline": "A golden investment opportunity in the Syrian market.",
-    "body": "The Syrian market is witnessing a rapid phase of rebuilding and technological advancement, creating unprecedented growth opportunities in:",
+    "headline": "The Syrian market is entering a rebuilding phase.",
+    "body": "The Syrian market is going through a phase of rebuilding and technological change, opening growth opportunities in:",
     "points": [
       "Digital transformation and software development",
       "E-commerce and digital marketing",
       "Startup foundation and support",
-      "Joint regional investment (Syria, KSA, UAE, Turkey)"
+      "Joint regional investment (Syria, Saudi Arabia, the UAE, Turkey)"
     ],
-    "closing": "This phase represents a strategic opportunity for investors to build a robust and profitable digital business ecosystem.",
+    "closing": "This phase is a strategic opportunity for investors to build a solid digital business ecosystem.",
     "emphasis": "We operate within this foundational phase",
     "chartLabel": "Market volume · 2024",
-    "chartAlt": "Chart of market volume growth from 2019 to 2024, reaching $4,554M"
+    "chartAlt": "Chart of market volume growth from 2019 to 2024, reaching $4,554M",
+    "disclaimer": "Note: investing involves risk, including the loss of capital. The information on this page is general information only and is not investment or financial advice. Seek independent legal and financial advice before making any decision."
   },
   "whatWeBuild": {
     "badge": "What We Build",
@@ -103,7 +104,7 @@
           "Investment opportunity evaluation & feasibility studies",
           "Structuring sustainable and scalable business models"
         ],
-        "closing": "We connect capital from KSA, UAE, and Turkey with Syrian market opportunities"
+        "closing": "We connect capital from Saudi Arabia, the UAE, and Turkey with Syrian market opportunities"
       },
       {
         "number": "03",
@@ -174,7 +175,7 @@
     "body": "Over the coming years, we aim to:",
     "points": [
       "Establishing the largest business incubator for tech projects in Syria",
-      "Expanding the investment network between Syria, KSA, UAE, and Turkey",
+      "Expanding the investment network between Syria, Saudi Arabia, the UAE, and Turkey",
       "Providing world-class software and marketing solutions",
       "Creating a comprehensive entrepreneurial environment that supports innovation and growth"
     ],
@@ -185,17 +186,60 @@
     "headline": "Trust is the foundation of every partnership",
     "points": [
       "Data protection",
-      "High security standards",
-      "Full contractual transparency",
+      "Encrypted HTTPS connections",
+      "Clear, written contract terms",
       "Structured operational governance",
       "Responsible risk management"
     ]
   },
   "cta": {
     "headline": "Ready to succeed together?",
-    "body": "Whether you are looking to develop an app/website for your project, need a marketing plan to boost your sales, or are an investor (from KSA, UAE, Turkey, or elsewhere) seeking strategic opportunities in the Syrian market — we are ready to talk",
-    "ctaPrimary": "Start a Strategic Partnership",
-    "ctaSecondary": "Explore Investment Opportunities"
+    "body": "Whether you are looking to develop an app/website for your project, need a marketing plan to boost your sales, or are an investor (from Saudi Arabia, the UAE, Turkey, or elsewhere) seeking strategic opportunities in the Syrian market — we are ready to talk",
+    "personaLabel": "Pick what fits and we'll set up the contact form for you:",
+    "personas": {
+      "software": "I need a website or app",
+      "marketing": "I need a marketing plan",
+      "marketEntry": "I want to enter the Syrian market",
+      "investment": "I'm an investor"
+    }
+  },
+  "faq": {
+    "badge": "FAQ",
+    "headline": "What to know before you get in touch.",
+    "items": [
+      {
+        "q": "What does Solven Syntrix do?",
+        "a": "We offer three main services: software development (websites, e-commerce platforms, mobile apps, custom systems, and AI and automation solutions), digital marketing (SEO, social media management, paid advertising and lead generation), and a business incubator that connects regional investors with opportunities in the Syrian market."
+      },
+      {
+        "q": "Do you build mobile apps?",
+        "a": "Yes. We build apps for iOS and Android, as well as websites, e-commerce platforms and custom enterprise systems."
+      },
+      {
+        "q": "Do you help companies enter the Syrian market?",
+        "a": "Yes. We help companies enter the Syrian market, find distributors and channel partners, and build strategic alliances across the region."
+      },
+      {
+        "q": "Where are the investors in your network from?",
+        "a": "Our network includes investors from Saudi Arabia, the UAE, Turkey and Syria."
+      },
+      {
+        "q": "What stages does an engagement with you follow?",
+        "a": "We work in five stages: market and opportunity analysis, technical architecture design, investment structuring, a structured launch, and growth and scaling management."
+      },
+      {
+        "q": "What does the incubator offer startups?",
+        "a": "We support startups in the Syrian market with the guidance, resources and infrastructure they need to succeed, and connect promising ventures with investors from Saudi Arabia, the UAE and Turkey."
+      },
+      {
+        "q": "How quickly will you reply?",
+        "a": "We reply to messages sent through the contact form within 48 hours."
+      },
+      {
+        "q": "What happens to my data when I get in touch?",
+        "a": "Contact-form messages are kept for up to 12 months. You can ask to access, correct or delete your data at privacy@solvensyntrix.com."
+      }
+    ]
   },
   "contact": {
     "badge": "Get in Touch",
@@ -205,12 +249,13 @@
     "emailPlaceholder": "Email address",
     "messagePlaceholder": "Tell us about your project or inquiry…",
     "typePlaceholder": "Type of inquiry",
-    "types": [
-      "Software Development (Web & Apps)",
-      "Digital Marketing",
-      "Investment Opportunity / Business Incubator",
-      "General Inquiry"
-    ],
+    "types": {
+      "software": "Software Development (Web & Apps)",
+      "marketing": "Digital Marketing",
+      "marketEntry": "Syrian market entry & partnerships",
+      "investment": "Investment Opportunity / Business Incubator",
+      "general": "General Inquiry"
+    },
     "submit": "Send Message",
     "submitting": "Sending…",
     "success": "Message sent. We'll be in touch soon.",

@@ -1,11 +1,15 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { TranslationValues } from "next-intl";
 import { AnimatedSection } from "@/components/animated-section";
 import { Section } from "@/components/section";
+import { PersonaLinks } from "@/components/persona-links";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type TFn = (key: any, values?: TranslationValues) => string;
+type TFn = ((key: any, values?: TranslationValues) => string) & {
+  raw: (key: string) => unknown;
+};
+
+// Order of the persona buttons; each key matches an option in `contact.types`.
+const PERSONA_TYPES = ["software", "marketing", "marketEntry", "investment"] as const;
 
 interface CtaSectionProps {
   t: TFn;
@@ -29,21 +33,16 @@ export function CtaSection({ t, locale }: CtaSectionProps) {
             <p className="mt-6 font-body text-base text-body-text max-w-2xl mx-auto leading-relaxed">
               {t("body")}
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Link
-                href={`/${locale}/#contact`}
-                className="inline-flex items-center gap-2 h-9 px-4 rounded-ds-md bg-ink text-canvas font-sans text-sm font-medium transition-colors hover:bg-surface-light"
-              >
-                {t("ctaPrimary")}
-                <ArrowRight size={15} />
-              </Link>
-              <Link
-                href={`/${locale}/#what-we-build`}
-                className="inline-flex items-center h-9 px-4 rounded-ds-md border border-hairline-strong bg-surface-elevated text-ink font-sans text-sm font-medium transition-colors hover:bg-surface-card"
-              >
-                {t("ctaSecondary")}
-              </Link>
-            </div>
+            <p className="mt-10 font-sans text-sm text-body-text">
+              {t("personaLabel")}
+            </p>
+            <PersonaLinks
+              locale={locale}
+              personas={PERSONA_TYPES.map((type) => ({
+                type,
+                label: (t.raw("personas") as Record<string, string>)[type],
+              }))}
+            />
           </div>
         </AnimatedSection>
     </Section>

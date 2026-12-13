@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 import { CONTENT_UPDATED } from "@/lib/site";
 import { secondaryPageMetadata } from "@/lib/page-metadata";
@@ -27,6 +27,7 @@ interface Section {
 
 export default async function PrivacyPolicyPage({ params }: PageProps) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const [t, tMeta] = await Promise.all([
     getTranslations({ locale, namespace: "privacy" }),
     getTranslations({ locale, namespace: "meta" }),
