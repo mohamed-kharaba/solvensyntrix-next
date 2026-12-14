@@ -71,7 +71,7 @@ export default async function LandingPage({ params }: PageProps) {
         />
         <AboutSection />
         <WhyNowSection t={tWhyNow} />
-        <WhatWeBuildSection t={tWhatWeBuild} />
+        <WhatWeBuildSection t={tWhatWeBuild} locale={locale} />
         <BusinessModelSection t={tBusinessModel} />
         <ValuePropositionSection t={tValueProp} />
         <VisionSection t={tVision} />

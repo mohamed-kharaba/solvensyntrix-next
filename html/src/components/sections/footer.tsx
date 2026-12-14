@@ -5,12 +5,13 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import type { TranslationValues } from "next-intl";
 import { AnimatedSection } from "@/components/animated-section";
 import { socialUrl } from "@/lib/site";
+import { SERVICES, servicePath } from "@/lib/services";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type TFn = (key: any, values?: TranslationValues) => string;
 
 interface FooterProps {
-  t: TFn;
+  t: TFn & { raw: (key: string) => unknown };
   locale: string;
 }
 
@@ -69,6 +70,16 @@ export function Footer({ t, locale }: FooterProps) {
     { href: `/${locale}/#contact`, label: t("links.getInTouch") },
   ];
 
+  // Names of the service pages, keyed by slug (footer.services in messages).
+  const serviceNames = t.raw("services") as Record<string, string>;
+  const serviceLinks = [
+    { href: `/${locale}${servicePath()}`, label: t("links.allServices") },
+    ...SERVICES.map(({ slug }) => ({
+      href: `/${locale}${servicePath(slug)}`,
+      label: serviceNames[slug],
+    })),
+  ];
+
   const legalLinks = [
     { href: `/${locale}/privacy-policy`, label: t("links.privacy") },
     { href: `/${locale}/terms`, label: t("links.terms") },
@@ -78,7 +89,7 @@ export function Footer({ t, locale }: FooterProps) {
     <footer className="bg-canvas border-t border-hairline px-6 py-16 lg:px-8">
       <div className="mx-auto max-w-300">
         <AnimatedSection variant="fade-up">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-divider-soft">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-divider-soft">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1">
             <Logo height={40} />
@@ -94,6 +105,25 @@ export function Footer({ t, locale }: FooterProps) {
             </p>
             <ul className="space-y-0 lg:space-y-3">
               {companyLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="inline-flex min-h-11 items-center font-body text-sm text-body-text hover:text-ink transition-colors lg:min-h-0"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services */}
+          <div>
+            <p className="font-sans text-xs font-medium text-ink opacity-50 uppercase tracking-widest mb-4">
+              {t("links.services")}
+            </p>
+            <ul className="space-y-0 lg:space-y-3">
+              {serviceLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}

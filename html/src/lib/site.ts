@@ -25,8 +25,9 @@ export const siteConfig = {
  * copy changes, not on every deploy.
  */
 export const CONTENT_UPDATED = {
-  home: "2026-12-13",
+  home: "2026-12-14",
   legal: "2026-06-11",
+  services: "2026-12-14",
 } as const;
 
 /** Template values that must never be published as a real profile. */

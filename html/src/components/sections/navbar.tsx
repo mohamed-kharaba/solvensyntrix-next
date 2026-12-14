@@ -27,6 +27,7 @@ export function Navbar({ locale }: NavbarProps) {
 
   const navLinks = [
     { href: `/${locale}/#about`, label: t("about") },
+    { href: `/${locale}/services`, label: t("services") },
     { href: `/${locale}/#what-we-build`, label: t("whatWeBuild") },
     { href: `/${locale}/#business-model`, label: t("businessModel") },
     { href: `/${locale}/#vision`, label: t("vision") },

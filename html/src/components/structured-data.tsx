@@ -180,3 +180,131 @@ export function PageStructuredData({
 
   return <JsonLd graph={graph} />;
 }
+
+interface Crumb {
+  name: string;
+  /** Absolute URL; omitted for the current page (the last crumb). */
+  item?: string;
+}
+
+function breadcrumbList(id: string, crumbs: Crumb[]): JsonLdNode {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": id,
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      ...(c.item ? { item: c.item } : {}),
+    })),
+  };
+}
+
+/**
+ * Services hub (/<locale>/services): CollectionPage listing the service pages,
+ * plus its breadcrumb. Names and URLs match the visible cards.
+ */
+export function ServicesHubStructuredData({
+  locale,
+  name,
+  description,
+  homeName,
+  services,
+  dateModified,
+}: {
+  locale: string;
+  name: string;
+  description: string;
+  homeName: string;
+  services: { name: string; path: string }[];
+  dateModified: string;
+}) {
+  const url = absoluteUrl(`/${locale}/services`);
+  const graph: JsonLdNode[] = [
+    {
+      "@type": "CollectionPage",
+      "@id": `${url}#webpage`,
+      url,
+      name,
+      description,
+      inLanguage: locale,
+      isPartOf: { "@id": websiteId(locale) },
+      publisher: { "@id": ORG_ID },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      dateModified,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: services.map((s, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: s.name,
+          url: absoluteUrl(`/${locale}${s.path}`),
+        })),
+      },
+    },
+    breadcrumbList(`${url}#breadcrumb`, [
+      { name: homeName, item: absoluteUrl(`/${locale}`) },
+      { name },
+    ]),
+  ];
+
+  return <JsonLd graph={graph} />;
+}
+
+/**
+ * One service page: Service (provided by the Organization), its WebPage and
+ * the Home > Services > page breadcrumb. The FAQ markup is rendered by the
+ * FAQ block itself so it always matches the visible questions.
+ */
+export function ServicePageStructuredData({
+  locale,
+  path,
+  name,
+  description,
+  homeName,
+  hubName,
+  dateModified,
+}: {
+  locale: string;
+  /** Path below the locale root, e.g. "/services/seo". */
+  path: string;
+  name: string;
+  description: string;
+  homeName: string;
+  hubName: string;
+  dateModified: string;
+}) {
+  const url = absoluteUrl(`/${locale}${path}`);
+  const graph: JsonLdNode[] = [
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name,
+      serviceType: name,
+      description,
+      url,
+      provider: { "@id": ORG_ID },
+      inLanguage: locale,
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name,
+      description,
+      inLanguage: locale,
+      isPartOf: { "@id": websiteId(locale) },
+      publisher: { "@id": ORG_ID },
+      about: { "@id": `${url}#service` },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      dateModified,
+    },
+    breadcrumbList(`${url}#breadcrumb`, [
+      { name: homeName, item: absoluteUrl(`/${locale}`) },
+      { name: hubName, item: absoluteUrl(`/${locale}/services`) },
+      { name },
+    ]),
+  ];
+
+  return <JsonLd graph={graph} />;
+}
