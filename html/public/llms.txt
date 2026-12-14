@@ -1,0 +1,29 @@
+# Solven Syntrix
+
+> Solven Syntrix (سولفن سينتريكس) is a technology company offering software development, website and mobile app development, and digital marketing (SEO, social media, paid advertising), and a business incubator that connects investors from Saudi Arabia, the UAE and Turkey with opportunities in the Syrian market. The site is available in Arabic (default) and English.
+
+## Services
+
+- [Services overview](https://solvensyntrix.com/en/services): all services in one place
+- [Software development](https://solvensyntrix.com/en/services/software-development): custom digital platforms, enterprise systems, AI and automation
+- [Website design & development](https://solvensyntrix.com/en/services/web-design): company websites and e-commerce platforms
+- [Mobile app development](https://solvensyntrix.com/en/services/mobile-app-development): apps for iOS and Android
+- [Search engine optimization (SEO)](https://solvensyntrix.com/en/services/seo): search visibility for company websites
+- [Social media management](https://solvensyntrix.com/en/services/social-media-management): managing company social accounts
+- [Paid advertising](https://solvensyntrix.com/en/services/paid-advertising): ad campaigns and lead generation
+
+## Company
+
+- [Home (English)](https://solvensyntrix.com/en): company overview, the four pillars, how we work, FAQ and contact form
+- [Privacy Policy](https://solvensyntrix.com/en/privacy-policy): how personal data is handled
+- [Terms of Use](https://solvensyntrix.com/en/terms): terms for using the site
+
+## Arabic version
+
+- [الصفحة الرئيسية](https://solvensyntrix.com/ar): نظرة عامة على الشركة وخدماتها ونموذج التواصل
+- [الخدمات](https://solvensyntrix.com/ar/services): تطوير البرمجيات، تصميم المواقع، تطبيقات الجوال، تحسين محركات البحث، التواصل الاجتماعي، الإعلانات المدفوعة
+
+## Contact
+
+- Contact form: https://solvensyntrix.com/en#contact (replies within 48 hours)
+- Email: info@solvensyntrix.com

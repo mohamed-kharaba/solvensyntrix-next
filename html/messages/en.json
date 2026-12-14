@@ -16,6 +16,7 @@
   },
   "nav": {
     "about": "About",
+    "services": "Services",
     "whatWeBuild": "What We Build",
     "businessModel": "Model",
     "vision": "Vision",
@@ -128,7 +129,8 @@
         ],
         "closing": "We build the technology that powers your digital business"
       }
-    ]
+    ],
+    "cardLink": "Explore the services"
   },
   "businessModel": {
     "badge": "How We Work",
@@ -241,6 +243,237 @@
       }
     ]
   },
+  "services": {
+    "hub": {
+      "badge": "Our Services",
+      "breadcrumb": "Services",
+      "title": "Software development and digital marketing services",
+      "intro": "Solven Syntrix offers six services in two areas: technology solutions, covering software development, website design and mobile apps, and digital growth solutions, covering SEO, social media management and paid advertising. We serve businesses across the region and reply to every inquiry within 48 hours.",
+      "metaTitle": "Services: Software Development & Digital Marketing",
+      "metaDescription": "Solven Syntrix services: software development, website and e-commerce design, iOS and Android apps, SEO, social media management and paid advertising."
+    },
+    "labels": {
+      "includes": "What it covers",
+      "when": "When you need it",
+      "faqBadge": "FAQ",
+      "faqHeadline": "{name}: common questions",
+      "related": "Related services",
+      "allServices": "All services",
+      "start": "Start your project",
+      "viewService": "Service details",
+      "ctaTitle": "Let's talk about your project.",
+      "ctaBody": "Tell us what you need through the contact form and we'll reply within 48 hours.",
+      "startFaq": {
+        "q": "How do I get started?",
+        "a": "Send a short description of your project through the contact form and pick the inquiry type. We reply within 48 hours."
+      },
+      "groups": {
+        "tech": {
+          "title": "Technology solutions",
+          "body": "We build the technology that powers your digital business, from your company website to apps and custom systems."
+        },
+        "grow": {
+          "title": "Digital growth solutions",
+          "body": "We grow your customer base and digital presence through search engines, social platforms and ad campaigns."
+        }
+      },
+      "more": {
+        "title": "Partnerships and investment",
+        "body": "Alongside these services, we help companies enter the Syrian market and find distributors and partners, and we connect investors from Saudi Arabia, the UAE and Turkey with opportunities in the Syrian market.",
+        "link": "See our four pillars"
+      }
+    },
+    "items": {
+      "software-development": {
+        "name": "Software development",
+        "summary": "Custom digital platforms, enterprise systems, and AI and automation solutions.",
+        "metaTitle": "Software Development & Custom Systems",
+        "metaDescription": "Custom digital platforms, enterprise systems, and AI and automation solutions for businesses across the region, by Solven Syntrix. Describe your project and we reply within 48 hours.",
+        "h1": "Software development and custom systems",
+        "intro": "Solven Syntrix builds custom digital platforms, enterprise systems, and AI and automation solutions for businesses across the region. Custom software is built around the way your company works, instead of making your company adapt to an off-the-shelf product that doesn't fit.",
+        "includesIntro": "As part of our technology solutions, we build:",
+        "includes": [
+          "Custom digital platforms for your customers or your team",
+          "Enterprise systems for running internal operations",
+          "AI and automation solutions for repetitive tasks",
+          "Websites and e-commerce platforms",
+          "Mobile apps for iOS and Android"
+        ],
+        "when": [
+          "When no off-the-shelf software fits the way your company works",
+          "When repetitive manual tasks eat up your team's time",
+          "When your data is spread across separate tools and spreadsheets and you need one system",
+          "When you want to turn a service you offer into a digital platform"
+        ],
+        "faq": [
+          {
+            "q": "What kinds of software do you build?",
+            "a": "We build websites and e-commerce platforms, mobile apps for iOS and Android, custom digital platforms and enterprise systems, and AI and automation solutions."
+          },
+          {
+            "q": "Do you work with companies outside Syria?",
+            "a": "Yes. We serve businesses across the region, and we connect investors from Saudi Arabia, the UAE and Turkey with opportunities in the Syrian market."
+          }
+        ]
+      },
+      "web-design": {
+        "name": "Website design & development",
+        "summary": "Company websites and e-commerce platforms.",
+        "metaTitle": "Website & E-commerce Design and Development",
+        "metaDescription": "Company websites and e-commerce platforms designed and built by Solven Syntrix, with SEO and digital marketing from the same team. We reply within 48 hours.",
+        "h1": "Website and e-commerce design and development",
+        "intro": "Solven Syntrix designs and builds company websites and e-commerce platforms. Your website is often the first thing a customer sees of your company, so it should explain what you offer clearly, work well on mobile and be easy for search engines to understand.",
+        "includesIntro": "The service covers:",
+        "includes": [
+          "Company website design and development",
+          "E-commerce platform development",
+          "Custom digital platforms when a standard website isn't enough",
+          "SEO and digital marketing for the site after launch"
+        ],
+        "when": [
+          "When your company has no website, or an outdated one that doesn't reflect what you offer",
+          "When you want to sell online",
+          "When customers struggle to find information or contact you on your current site",
+          "When you expand into a new market and need a digital presence there"
+        ],
+        "faq": [
+          {
+            "q": "Do you build online stores?",
+            "a": "Yes. We build e-commerce platforms, and e-commerce growth is part of our digital growth solutions."
+          },
+          {
+            "q": "Can you market the website after launch?",
+            "a": "Yes. We offer SEO, social media management, paid advertising and lead generation."
+          }
+        ]
+      },
+      "mobile-app-development": {
+        "name": "Mobile app development",
+        "summary": "Apps for iOS and Android.",
+        "metaTitle": "Mobile App Development for iOS & Android",
+        "metaDescription": "Mobile apps for iOS and Android for businesses across the region, by Solven Syntrix, alongside websites and custom systems. Share your app idea and we reply within 48 hours.",
+        "h1": "Mobile app development for iOS and Android",
+        "intro": "Solven Syntrix builds mobile apps for iOS and Android for businesses across the region. An app suits services your customers use often, or that need features of the phone itself, such as notifications.",
+        "includesIntro": "The service covers:",
+        "includes": [
+          "Apps for iOS and Android",
+          "Connecting the app to a custom platform or system your team runs",
+          "Apps that complement your website or online store"
+        ],
+        "when": [
+          "When your customers use your service weekly or more",
+          "When you need notifications that reach customers directly",
+          "When your field team needs a work tool on their phones",
+          "When your mobile website isn't enough for what users need"
+        ],
+        "faq": [
+          {
+            "q": "Do you build for iOS and Android?",
+            "a": "Yes. We build apps for iOS and Android, as well as websites, e-commerce platforms and custom enterprise systems."
+          },
+          {
+            "q": "Do I need an app or is a website enough?",
+            "a": "A website is usually enough when customers visit your service now and then. An app suits frequent use, notifications and phone features. We discuss this with you in the market and opportunity analysis stage."
+          }
+        ]
+      },
+      "seo": {
+        "name": "Search engine optimization (SEO)",
+        "summary": "More visibility for your site in search results.",
+        "metaTitle": "SEO & Search Visibility",
+        "metaDescription": "Search engine optimization (SEO) by Solven Syntrix to grow your site's visibility on Google and other search engines, part of our digital growth solutions for businesses across the region.",
+        "h1": "Search engine optimization (SEO) and search visibility",
+        "intro": "Solven Syntrix offers search engine optimization (SEO) to grow the visibility of company websites on Google and other search engines. The goal is for customers to find you when they search for what you offer, without paying for every visit.",
+        "includesIntro": "Every site needs something different. The work usually includes:",
+        "includes": [
+          "A technical review of the site: loading speed, indexability, and errors that stop search engines from reading pages",
+          "Research into the words your customers search for, mapped to pages on your site",
+          "Improving titles, descriptions, content and page structure",
+          "Structured data that helps search engines understand your company and services",
+          "Tracking results in tools such as Google Search Console"
+        ],
+        "when": [
+          "When your site doesn't show up in searches for your services",
+          "When you rely on paid ads alone to bring visitors",
+          "When you launch a new site and want it built right from the start",
+          "When you expand into a new market or language"
+        ],
+        "faq": [
+          {
+            "q": "How long does SEO take to show results?",
+            "a": "SEO usually takes weeks to months to show an effect, depending on competition and where the site starts. No one can guarantee a specific ranking on Google."
+          },
+          {
+            "q": "Is SEO enough on its own?",
+            "a": "It works best with a clear website and useful content, and it can be supported by social media management and paid advertising, which are part of our digital growth solutions."
+          }
+        ]
+      },
+      "social-media-management": {
+        "name": "Social media management",
+        "summary": "A steady presence for your brand on social platforms.",
+        "metaTitle": "Social Media Management",
+        "metaDescription": "Social media management for businesses by Solven Syntrix, part of our digital growth solutions alongside paid advertising, lead generation and brand building.",
+        "h1": "Social media management",
+        "intro": "Solven Syntrix manages social media accounts for businesses, as part of digital growth solutions that also cover paid advertising, lead generation and brand building. A steady presence on these platforms keeps your brand in customers' minds and opens a direct line to them.",
+        "includesIntro": "The work usually includes:",
+        "includes": [
+          "A content plan that fits your brand and audience",
+          "Preparing and publishing posts on a regular schedule",
+          "Following up on comments and messages",
+          "Measuring engagement and adjusting the plan",
+          "Supporting the accounts with ad campaigns when needed"
+        ],
+        "when": [
+          "When your company's accounts are inactive or irregular",
+          "When your team doesn't have time to run them",
+          "When you launch a product or enter a new market",
+          "When you want to build a brand your audience recognizes"
+        ],
+        "faq": [
+          {
+            "q": "Do you also run paid ads?",
+            "a": "Yes. Social media management and paid advertising are both part of our digital growth solutions, and you can ask for either or both."
+          },
+          {
+            "q": "Do you help with brand building?",
+            "a": "Yes. Brand building and e-commerce growth are part of our digital growth solutions."
+          }
+        ]
+      },
+      "paid-advertising": {
+        "name": "Paid advertising",
+        "summary": "Ad campaigns that bring in leads.",
+        "metaTitle": "Paid Advertising Campaign Management",
+        "metaDescription": "Paid advertising campaigns and lead generation for businesses by Solven Syntrix, part of our digital growth solutions alongside SEO and social media.",
+        "h1": "Paid advertising campaign management",
+        "intro": "Solven Syntrix runs paid advertising campaigns for businesses, aimed at lead generation and customer acquisition. Ads bring visits from day one and complement SEO, which takes longer to show its effect.",
+        "includesIntro": "The work usually includes:",
+        "includes": [
+          "Setting the campaign goal and target audience",
+          "Setting up campaigns, ads and landing pages",
+          "Tracking performance and adjusting budget and ads",
+          "Measuring the leads that come from each campaign"
+        ],
+        "when": [
+          "When you need customers quickly for a new product or service",
+          "When you launch a time-limited offer",
+          "When you test a new market before expanding into it",
+          "When organic search alone isn't enough"
+        ],
+        "faq": [
+          {
+            "q": "What's the difference between paid ads and SEO?",
+            "a": "Ads bring visits as soon as they run and stop when the budget stops. SEO builds free visibility that takes longer. The two work best together."
+          },
+          {
+            "q": "Do you also manage social media accounts?",
+            "a": "Yes. Social media management and paid advertising are both part of our digital growth solutions."
+          }
+        ]
+      }
+    }
+  },
   "contact": {
     "badge": "Get in Touch",
     "headline": "Let's start a conversation.",
@@ -270,11 +503,21 @@
       "about": "About",
       "vision": "Vision",
       "model": "Our Model",
+      "services": "Services",
+      "allServices": "All services",
       "legal": "Legal",
       "privacy": "Privacy Policy",
       "terms": "Terms of Use",
       "contact": "Contact",
       "getInTouch": "Get in Touch"
+    },
+    "services": {
+      "software-development": "Software development",
+      "web-design": "Website design & development",
+      "mobile-app-development": "Mobile app development",
+      "seo": "Search engine optimization (SEO)",
+      "social-media-management": "Social media management",
+      "paid-advertising": "Paid advertising"
     },
     "phone": "+963 999 999 999",
     "email": "info@solvensyntrix.com",

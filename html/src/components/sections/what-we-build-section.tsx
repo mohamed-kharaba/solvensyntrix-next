@@ -1,4 +1,5 @@
-import { Users, TrendingUp, Megaphone, Code2, CheckCircle } from "lucide-react";
+import Link from "next/link";
+import { Users, TrendingUp, Megaphone, Code2, CheckCircle, ArrowRight } from "lucide-react";
 import type { TranslationValues } from "next-intl";
 import { AnimatedSection } from "@/components/animated-section";
 import { Section } from "@/components/section";
@@ -15,11 +16,18 @@ interface Card {
 
 interface WhatWeBuildSectionProps {
   t: TFn & { raw: (key: string) => unknown };
+  locale: string;
 }
 
 const CARD_ICONS = [Users, TrendingUp, Megaphone, Code2];
 
-export function WhatWeBuildSection({ t }: WhatWeBuildSectionProps) {
+// Cards that have their own service pages link to their group on /services.
+const CARD_LINKS: Record<string, string> = {
+  "03": "/services#grow",
+  "04": "/services#tech",
+};
+
+export function WhatWeBuildSection({ t, locale }: WhatWeBuildSectionProps) {
   const cards = t.raw("cards") as Card[];
 
   return (
@@ -56,6 +64,15 @@ export function WhatWeBuildSection({ t }: WhatWeBuildSectionProps) {
                   <p className="mt-6 font-body text-sm text-charcoal border-t border-hairline pt-5">
                     {card.closing}
                   </p>
+                  {CARD_LINKS[card.number] && (
+                    <Link
+                      href={`/${locale}${CARD_LINKS[card.number]}`}
+                      className="mt-4 inline-flex min-h-11 items-center gap-2 font-sans text-sm font-medium text-ink underline-offset-4 hover:underline"
+                    >
+                      {t("cardLink")}
+                      <ArrowRight size={14} aria-hidden className="rtl:-scale-x-100" />
+                    </Link>
+                  )}
                 </div>
               </AnimatedSection>
             );

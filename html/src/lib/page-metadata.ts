@@ -26,10 +26,34 @@ export async function secondaryPageMetadata({
   descriptionKey: DescriptionKey;
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "meta" });
+  return pageMetadata({
+    locale,
+    path,
+    title: t(titleKey),
+    description: t(descriptionKey),
+  });
+}
+
+/**
+ * Same as secondaryPageMetadata, for pages whose title and description come
+ * from another namespace (e.g. the service pages).
+ */
+export async function pageMetadata({
+  locale,
+  path,
+  title,
+  description,
+}: {
+  locale: string;
+  /** Path below the locale root, e.g. "/services/seo". */
+  path: string;
+  /** Page name only; the layout's title template adds the brand. */
+  title: string;
+  description: string;
+}): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: "meta" });
   const pagePath = (l: string) => `/${l}${path}`;
-  const title = t(titleKey);
   const fullTitle = t("titleTemplate").replace("%s", title);
-  const description = t(descriptionKey);
   const url = absoluteUrl(pagePath(locale));
 
   return {
